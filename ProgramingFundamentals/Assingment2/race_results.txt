@@ -1,0 +1,16 @@
+Race 1 (turns: 4)
+Car 1: speed 3, distance 7
+Car 2: speed 2, distance 8
+Car 3: speed 4, distance 10
+Car 4: speed 6, distance 10
+Car 5: speed 5, distance 9
+race not finished
+-----------------
+Race 1 (turns: 4)
+Car 1: speed 3, distance 6
+Car 2: speed 4, distance 14
+Car 3: speed 6, distance 10
+Car 4: speed 2, distance 4
+Car 5: speed 5, distance 7
+race not finished
+-----------------
