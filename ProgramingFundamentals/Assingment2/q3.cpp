@@ -15,6 +15,7 @@ int health = 100;
 int pr, pc;   // player row and column
 int killed = 0;
 int score = 0;
+bool visited[SIZE][SIZE];
 
 void setup(int map[SIZE][SIZE]);
 void addelements(int map[SIZE][SIZE]);
@@ -22,7 +23,7 @@ bool movePlayer(int map[SIZE][SIZE], char dir);
 void moveZombies(int map[SIZE][SIZE]);
 void attack(int map[SIZE][SIZE], int row, int col);
 int countZombies(int map[SIZE][SIZE], int index);
-
+bool pathExists(int map[SIZE][SIZE], int r, int c, int tr, int tc);
 
 int main(){
     srand(time(0));
@@ -31,12 +32,12 @@ int main(){
     cout<<"=========================================="<<endl;
     cout<<"++++++++++++  Game Started   +++++++++++++"<<endl;
     cout<<"----------------CONTROLS------------------"<<endl;
-    cout<<" W=up A=left D=right S=down F=attack "<<endl;
+    cout<<" W=up A=left D=right S=down F=attack C=check path "<<endl;   // CHANGED: added C
     cout<<"-----------------LEGENDS------------------"<<endl;
     cout<<" P=player Z=zombie #=obstacle H=healthPack"<<endl;
-    setup(map); 
+    setup(map);
 
-    while(health>0 && zombie!=0){
+    while(health>0 && countZombies(map, 0)>0){          // CHANGED: see note 1 below
     cout<<endl;
     addelements(map);
     cout<<"Health: "<<health<<"  Zombies left: "<<countZombies(map, 0)<<endl;
@@ -44,21 +45,32 @@ int main(){
     cout<<"Enter your move: ";
     cin>>choice;
     choice = tolower(choice);
-
-   if (choice == 'w' || choice == 'a' || choice == 's' || choice == 'd'){
-    if (!movePlayer(map, choice)){
-        cout<<"Blocked!"<<endl;
+    if (choice == 'w' || choice == 'a' || choice == 's' || choice == 'd'){
+        if (!movePlayer(map, choice)){
+            cout<<"Blocked!"<<endl;
+        }
+        moveZombies(map);
     }
-    moveZombies(map);
-    }
-     else if (choice == 'f'){
+    else if (choice == 'f'){
         attack(map, pr, pc);
         moveZombies(map);
     }
+    else if (choice == 'c'){
+        int tr, tc;
+        cout<<"Enter target row and column (0-9): ";
+        cin>>tr>>tc;
+        for (int i = 0; i < SIZE; i++)
+            for (int j = 0; j < SIZE; j++)
+                visited[i][j] = false;
+
+        if (pathExists(map, pr, pc, tr, tc))
+            cout<<"A path exists!"<<endl;
+        else
+            cout<<"No path exists."<<endl;
+    }
     else
         cout<<"Invalid move."<<endl;
-        }//whilelooop
-    
+    }//whilelooop
     ofstream file("result.txt");
     if (health > 0){
         cout << "You survived!" << endl;
@@ -69,9 +81,9 @@ int main(){
         file << "Status: Dead" << endl;
     }
     addelements(map);
-    cout<<"Game Over!"<<endl;
-    cout<<"Final Score: "<<score<<endl;
-    file.close(); 
+    cout<<"Final Score: "<<score<<endl; 
+    file << "Score: "<<score<<endl;
+    file.close();
     return 0;
 }
 
@@ -241,4 +253,16 @@ int countZombies(int map[SIZE][SIZE], int index){
     return countZombies(map, index + 1);
 }
 
-
+bool pathExists(int map[SIZE][SIZE], int r, int c, int tr, int tc){
+    if (r < 0 || r >= SIZE || c < 0 || c >= SIZE)
+        return false;
+    if (map[r][c] == 2 || visited[r][c])
+        return false;
+    if (r == tr && c == tc)
+        return true;
+    visited[r][c] = true;
+    return pathExists(map, r - 1, c, tr, tc) ||
+           pathExists(map, r + 1, c, tr, tc) ||
+           pathExists(map, r, c - 1, tr, tc) ||
+           pathExists(map, r, c + 1, tr, tc);
+}
