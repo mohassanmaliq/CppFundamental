@@ -152,4 +152,47 @@ bool movePlayer(int map[SIZE][SIZE], char dir){
     return true;
 }
 
+void moveZombies(int map[SIZE][SIZE]){
+    for (int r = 0; r < SIZE; r++){
+        for (int c = 0; c < SIZE; c++){
+            if (map[r][c] != 1)
+                continue;
 
+            int nr = r;
+            int nc = c;
+
+            //up/down
+            if (pr > r) nr++;
+            else if (pr < r) nr--;
+
+            //if that cell is not free step left/right
+            if (map[nr][nc] != 0 && map[nr][nc] != 4){
+                nr = r;
+                nc = c;
+                if (pc > c) nc++;
+                else if (pc < c) nc--;
+            }
+
+            // 3. act on the chosen cell
+            if (map[nr][nc] == 4){              // the player is there: hit
+                health -= 20;
+                if (health < 0) health = 0;
+                map[r][c] = 0;
+                zombie--;
+                cout << "A zombie hit you! -20 health" << endl;
+            }
+            else if (map[nr][nc] == 0){         // empty: move
+                map[r][c] = 0;
+                map[nr][nc] = 5;                // 5 = already moved this turn
+            }
+        }
+    }
+
+    // turn the moved zombies (5) back into normal zombies (1)
+    for (int r = 0; r < SIZE; r++){
+        for (int c = 0; c < SIZE; c++){
+            if (map[r][c] == 5)
+                map[r][c] = 1;
+        }
+    }
+}
