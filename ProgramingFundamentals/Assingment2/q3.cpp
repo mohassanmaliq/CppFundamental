@@ -1,36 +1,54 @@
 #include <iostream>
-#include <fstream>
 #include <cstdlib>
+#include <cctype>
 #include <ctime>
 using namespace std;
 
 const int SIZE = 10;
-const int len = 10;
-int zombie = 8;
+const int ZOMBIES = 8;
+const int OBSTACLES = 10;
+const int PACKS = 5;
+
+int zombie = ZOMBIES;
 int health = 100;
-int score =0;
+int pr, pc;   // player row and column
 
 void setup(int map[SIZE][SIZE]);
-void addelements(int map[len][len]);
+void addelements(int map[SIZE][SIZE]);
+bool movePlayer(int map[SIZE][SIZE], char dir);
 
 int main(){
     srand(time(0));
     int map[SIZE][SIZE];
-
+    char choice;
     cout<<"=========================================="<<endl;
     cout<<"++++++++++++  Game Started   +++++++++++++"<<endl;
-    cout<<"CONTROLS : W=forward A=left D=right S=down"<<endl;
-    cout<<"           1=attack "<<endl;
-    cout<<"LEGENDS  :  P=player Z=zombie #=obstacle"<<endl;
+    cout<<"----------------CONTROLS------------------"<<endl;
+    cout<<" W=up A=left D=right S=down F=attack "<<endl;
+    cout<<"-----------------LEGENDS------------------"<<endl;
+    cout<<" P=player Z=zombie #=obstacle H=healthPack"<<endl;
+    setup(map); 
+
     while(health>0 && zombie!=0){
-    setup(map);
+    cout<<endl;
     addelements(map);
-    // for (int i = 0; i < len; i++){
-    //     for (int j = 0; j < len; j++){
-    //         cout << map[i][j] << " ";
-    //     }
-    //     cout << endl;  }
+    cout<<"Health: "<<health<<endl;
+    cout<<"Enter your move: ";
+    cin>>choice;
+    choice = tolower(choice);
+
+    if (choice == 'w' || choice == 'a' || choice == 's' || choice == 'd'){
+        if (!movePlayer(map, choice)){
+            cout<<"Blocked!"<<endl;
+            continue;
+        }
+        // zombie movement will go here later
+    }
+    else{
+        cout<<"Invalid move."<<endl;
+    }
     }//whilelooop
+    return 0;
 }
 
 void setup(int map[SIZE][SIZE]){
@@ -41,9 +59,9 @@ void setup(int map[SIZE][SIZE]){
     }
     //zombie
     int placed = 0;
-    while (placed < 8){
-        int a = rand() % 10;
-        int b = rand() % 10;
+    while (placed < ZOMBIES){
+        int a = rand() % SIZE;
+        int b = rand() % SIZE;
         if (map[a][b] == 0){
             map[a][b] = 1;
             placed++;
@@ -51,9 +69,9 @@ void setup(int map[SIZE][SIZE]){
     }
     //obstacles
     placed = 0;
-    while (placed < 10){
-        int a = rand() % 10;
-        int b = rand() % 10;
+    while (placed < OBSTACLES){
+        int a = rand() % SIZE;
+        int b = rand() % SIZE;
         if (map[a][b] == 0){
             map[a][b] = 2;
             placed++;
@@ -61,7 +79,7 @@ void setup(int map[SIZE][SIZE]){
     }
     //Health pack
     placed = 0;
-    while (placed < 5){
+    while (placed < PACKS){
         int a = rand() % SIZE;
         int b = rand() % SIZE;
         if (map[a][b] == 0){
@@ -69,22 +87,23 @@ void setup(int map[SIZE][SIZE]){
             placed++;
         }
     }
-
+    //player
     placed = 0;
-    while (placed <=0){
+    while (placed < 1){
         int a = rand() % SIZE;
         int b = rand() % SIZE;
         if (map[a][b] == 0){
             map[a][b] = 4;
+            pr = a;          
+            pc = b;
             placed++;
         }
     }
 }
 
-
-void addelements(int map[len][len]){
-    for (int i = 0; i < len; i++){
-        for (int j = 0; j < len; j++){
+void addelements(int map[SIZE][SIZE]){
+    for (int i = 0; i < SIZE; i++){
+        for (int j = 0; j < SIZE; j++){
             switch (map[i][j]){
                 case 0:
                 cout << " . ";
@@ -101,11 +120,36 @@ void addelements(int map[len][len]){
                 case 4:
                 cout << " P ";
                 break;
-                case 5:
-                cout << " # ";
-                break;
             }
         }
         cout << endl;
     }
 }
+
+bool movePlayer(int map[SIZE][SIZE], char dir){
+    int nr = pr;
+    int nc = pc;
+
+    if (dir == 'w') nr--;
+    else if (dir == 's') nr++;
+    else if (dir == 'a') nc--;
+    else if (dir == 'd') nc++;
+    // outside the arena
+    if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE)
+        return false;
+    // obstacle or zombie in the way
+    if (map[nr][nc] == 2 || map[nr][nc] == 1)
+        return false;
+    // health pack
+    if (map[nr][nc] == 3){
+        health += 10;
+        cout << "Health pack! +10" << endl;
+    }
+    map[pr][pc] = 0;
+    pr = nr;
+    pc = nc;
+    map[pr][pc] = 4;
+    return true;
+}
+
+

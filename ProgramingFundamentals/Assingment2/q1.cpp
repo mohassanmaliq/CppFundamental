@@ -23,8 +23,6 @@ int main()
     int score=0 , treasurecount=0;
     int r,c;
     intDungeon(dungeon);
-    void setup(map);
-    void addelements(map);
     disDungeon(dungeon);
     while(health>0 && countTreasures(dungeon, 0, 0) > 0){
         disDungeon(dungeon);
