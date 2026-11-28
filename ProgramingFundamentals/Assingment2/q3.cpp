@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <cctype>
 #include <ctime>
+#include <fstream>
 using namespace std;
 
 const int SIZE = 10;
@@ -12,10 +13,16 @@ const int PACKS = 5;
 int zombie = ZOMBIES;
 int health = 100;
 int pr, pc;   // player row and column
+int killed = 0;
+int score = 0;
 
 void setup(int map[SIZE][SIZE]);
 void addelements(int map[SIZE][SIZE]);
 bool movePlayer(int map[SIZE][SIZE], char dir);
+void moveZombies(int map[SIZE][SIZE]);
+void attack(int map[SIZE][SIZE], int row, int col);
+int countZombies(int map[SIZE][SIZE], int index);
+
 
 int main(){
     srand(time(0));
@@ -32,22 +39,39 @@ int main(){
     while(health>0 && zombie!=0){
     cout<<endl;
     addelements(map);
-    cout<<"Health: "<<health<<endl;
+    cout<<"Health: "<<health<<"  Zombies left: "<<countZombies(map, 0)<<endl;
+    cout<<"Score: "<<score<<endl;
     cout<<"Enter your move: ";
     cin>>choice;
     choice = tolower(choice);
 
-    if (choice == 'w' || choice == 'a' || choice == 's' || choice == 'd'){
-        if (!movePlayer(map, choice)){
-            cout<<"Blocked!"<<endl;
-            continue;
-        }
-        // zombie movement will go here later
+   if (choice == 'w' || choice == 'a' || choice == 's' || choice == 'd'){
+    if (!movePlayer(map, choice)){
+        cout<<"Blocked!"<<endl;
+    }
+    moveZombies(map);
+    }
+     else if (choice == 'f'){
+        attack(map, pr, pc);
+        moveZombies(map);
+    }
+    else
+        cout<<"Invalid move."<<endl;
+        }//whilelooop
+    
+    ofstream file("result.txt");
+    if (health > 0){
+        cout << "You survived!" << endl;
+        file << "Status: Survived" << endl;
     }
     else{
-        cout<<"Invalid move."<<endl;
+        cout << "Game over!" << endl;
+        file << "Status: Dead" << endl;
     }
-    }//whilelooop
+    addelements(map);
+    cout<<"Game Over!"<<endl;
+    cout<<"Final Score: "<<score<<endl;
+    file.close(); 
     return 0;
 }
 
@@ -157,14 +181,11 @@ void moveZombies(int map[SIZE][SIZE]){
         for (int c = 0; c < SIZE; c++){
             if (map[r][c] != 1)
                 continue;
-
             int nr = r;
             int nc = c;
-
             //up/down
             if (pr > r) nr++;
             else if (pr < r) nr--;
-
             //if that cell is not free step left/right
             if (map[nr][nc] != 0 && map[nr][nc] != 4){
                 nr = r;
@@ -172,14 +193,14 @@ void moveZombies(int map[SIZE][SIZE]){
                 if (pc > c) nc++;
                 else if (pc < c) nc--;
             }
-
-            // 3. act on the chosen cell
-            if (map[nr][nc] == 4){              // the player is there: hit
+            //attack
+            if (map[nr][nc] == 4){
                 health -= 20;
                 if (health < 0) health = 0;
                 map[r][c] = 0;
                 zombie--;
                 cout << "A zombie hit you! -20 health" << endl;
+                score -= 10;
             }
             else if (map[nr][nc] == 0){         // empty: move
                 map[r][c] = 0;
@@ -187,8 +208,6 @@ void moveZombies(int map[SIZE][SIZE]){
             }
         }
     }
-
-    // turn the moved zombies (5) back into normal zombies (1)
     for (int r = 0; r < SIZE; r++){
         for (int c = 0; c < SIZE; c++){
             if (map[r][c] == 5)
@@ -196,3 +215,30 @@ void moveZombies(int map[SIZE][SIZE]){
         }
     }
 }
+
+void attack(int map[SIZE][SIZE], int row, int col){
+    int count = 0;
+
+    for (int i = row - 1; i <= row + 1; i++){
+        for (int j = col - 1; j <= col + 1; j++){
+            if (i >= 0 && i < SIZE && j >= 0 && j < SIZE && map[i][j] == 1){
+                map[i][j] = 0;
+                zombie--;
+                killed++;
+                count++;
+                score += 20;
+            }
+        }
+    }
+    cout << "You killed " << count << " zombie(s)!" << endl;
+}
+
+int countZombies(int map[SIZE][SIZE], int index){
+    if (index == 100)
+        return 0;
+    if (map[index / 10][index % 10] == 1)
+        return 1 + countZombies(map, index + 1);
+    return countZombies(map, index + 1);
+}
+
+

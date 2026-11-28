@@ -1,2 +1,1 @@
-Score: 90
 Status: Survived
