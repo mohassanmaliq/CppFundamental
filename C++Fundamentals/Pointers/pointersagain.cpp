@@ -20,16 +20,25 @@ int main(){
 
     //The Relationship Between Arrays and Pointers
     cout<<"The Relationship Between Arrays and Pointers"<<endl;
-    int vals[] = {4, 7, 11};
+    int vals[] = {4, 7, 11 ,14 ,16};
     cout << vals<<endl;
     //cout << &vals; does the same thing as above
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 5; i++)
         cout << vals[i] << " ";    
     cout<<endl;
     //Array name can be used as a pointer constant:
     cout<<"Array name can be used as a pointer constant:"<<endl;
-    cout << *vals<<endl;
+                                   //Conversion: vals[i] is equivalent to
+                                   // *(vals + i)
+    cout << *vals<<endl;           //No bounds checking performed on array
+    cout << *(vals+1)<<endl;       //access, whether using array name or a
+    cout << *(vals+2)<<endl;       //pointer
     int *valptr = vals;
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 5; i++)
         cout << valptr[i] << " "; 
-}
+    cout<<endl;
+    cout << *(valptr+1)<<" "; //displays 7
+    cout << *(valptr+2); //displays 11
+
+
+    }
