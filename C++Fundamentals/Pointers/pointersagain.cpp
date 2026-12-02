@@ -1,5 +1,8 @@
 #include <iostream>
 using namespace std;
+void swap(int *x, int *y);
+void displayPayRates(const double *rates, int size);
+
 int main(){
     int num = -99;
     cout<<endl<<&num<<endl;
@@ -39,6 +42,28 @@ int main(){
     cout<<endl;
     cout << *(valptr+1)<<" "; //displays 7
     cout << *(valptr+2); //displays 11
-
-
+    cout<<endl;
+    cout<<"Pointer as function parameter"<<endl;
+    int num1 = 2 ,num2 = -3;
+    cout<<"Before swap num1: "<<num1<<" & num2: "<<num2<<endl;
+    swap(&num1, &num2);
+    cout<<"After swap num1: "<<num1<<" & num2: "<<num2<<endl;
+    cout<<"Pointer to constants"<<endl;
+    const int SIZE = 6;
+    const double payRates[SIZE] ={ 18.55, 17.45, 12.85,14.97, 10.35, 18.89 };
+    displayPayRates(payRates, SIZE);
     }
+
+    void swap(int *x, int *y){
+        int temp;
+        temp = *x;
+        *x = *y;
+        *y = temp;
+    }
+
+    void displayPayRates(const double *rates, int size){
+    for (int count = 0; count < size; count++){
+    cout << "Pay rate for employee " << (count + 1)
+    << " is $" << *(rates + count) << endl;
+    }
+}
