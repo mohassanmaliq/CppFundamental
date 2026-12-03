@@ -1,28 +1,20 @@
 #include <iostream>
 using namespace std;
-void swapValues(int* a, int* b);
-void sortThree(int* a, int* b, int* c);
 int main(){
-    int lap1, lap2, lap3;
-    cout << "Enter three lap times: ";
-    cin >> lap1 >> lap2 >> lap3;
-    sortThree(&lap1, &lap2, &lap3);
-    cout << "Sorted lap times: " << lap1 << " " << lap2 << " " << lap3 << endl;
-    cout << "Fastest lap: " << lap1 << " seconds" << endl;
+    int* lives = new int;
+    double* timer = new double;
+    cout << "Enter lives: ";
+    cin >> *lives;
+    cout << "Enter time left (seconds): ";
+    cin >> *timer;
+    *lives = *lives - 1;
+    *timer = *timer + 15.5;
+    cout << "After update: lives = " << *lives << ", time left = " << *timer << endl;
+    delete lives;
+    delete timer;
+    lives = nullptr;
+    timer = nullptr;
+    if (lives == nullptr && timer == nullptr)
+        cout << "Memory released successfully." << endl;
     return 0;
-}
-
-void swapValues(int* a, int* b){
-    int temp = *a;
-    *a = *b;
-    *b = temp;
-}
-
-void sortThree(int* a, int* b, int* c){
-    if (*a > *b)
-        swapValues(a, b);
-    if (*b > *c)
-        swapValues(b, c);
-    if (*a > *b)
-        swapValues(a, b);
 }
