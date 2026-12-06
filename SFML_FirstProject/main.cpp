@@ -1,31 +1,35 @@
 #include <SFML/Graphics.hpp>
-
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode(800, 600), "My First Game");
-
-    sf::CircleShape circle(100);
-    circle.setFillColor(sf::Color::Red);
-    circle.setPosition(100, 100);
-
-    sf::RectangleShape rectangle(sf::Vector2f(200, 100));
-    rectangle.setFillColor(sf::Color::Yellow);
-    rectangle.setPosition(450, 300);
-
-    while (window.isOpen())
-    {
-        sf::Event event;
-        while (window.pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window.close();
-        }
-
-        window.clear(sf::Color::Blue);
-        window.draw(circle);
-        window.draw(rectangle);
-        window.display();
-    }
-
-    return 0;
+	// Create a window of 800 by 600 pixels
+	sf::RenderWindow window(
+		sf::VideoMode(800, 600),
+		"My First SFML Window"
+	);
+	// Create a circle with radius 50
+		sf::CircleShape circle(50);
+	// Set the circle's color to green
+	circle.setFillColor(sf::Color::Green);
+	// Set the position of the circle
+	circle.setPosition(350, 250);
+	// Game loop
+	while (window.isOpen())
+	{
+		// Handle window events
+		sf::Event event;
+		while (window.pollEvent(event))
+		{
+			if (event.type == sf::Event::Closed)
+			{
+				window.close();
+			}
+		}
+		// Clear the window
+		window.clear(sf::Color::Black);
+		// Draw the circle
+		window.draw(circle);
+		// Display everything on the screen
+		window.display();
+	}
+	return 0;
 }
