@@ -44,18 +44,7 @@ int main(){
     cout << *(valptr+1)<<" "; //displays 7
     cout << *(valptr+2); //displays 11
     cout<<endl;
-
-    cout<<"Pointer as function parameter"<<endl;
-    int num1 = 2 ,num2 = -3;
-    cout<<"Before swap num1: "<<num1<<" & num2: "<<num2<<endl;
-    swap(&num1, &num2);
-    cout<<"After swap num1: "<<num1<<" & num2: "<<num2<<endl;
     
-    cout<<"Pointer to constants"<<endl;
-    const int SIZE = 6;
-    const double payRates[SIZE] ={ 18.55, 17.45, 12.85,14.97, 10.35, 18.89 };
-    displayPayRates(payRates, SIZE);
-
     //Pointer Arthematics
     const int SIZE2 = 8;
     int set[SIZE2] = {5, 10, 15, 20, 25, 30, 35, 40};
@@ -72,6 +61,22 @@ int main(){
         numPtr--;
         cout << *numPtr << " ";
     }
+    //5:
+    // Comparing pointers
+    // ptr1 == ptr2 compares addresses.
+    // *ptr1 == *ptr2 compares the values they point to.
+
+    cout<<"\n:Pointers As Function Parameter"<<endl;
+    int num1 = 2 ,num2 = -3;
+    cout<<"Before swap num1: "<<num1<<" & num2: "<<num2<<endl;
+    swap(&num1, &num2);
+    cout<<"After swap num1: "<<num1<<" & num2: "<<num2<<endl;
+
+    cout<<"Pointer to constants"<<endl;
+    const int SIZE = 6;
+    const double payRates[SIZE] ={ 18.55, 17.45, 12.85,14.97, 10.35, 18.89 };
+    displayPayRates(payRates, SIZE);
+
     }
 
     void swap(int *x, int *y){
