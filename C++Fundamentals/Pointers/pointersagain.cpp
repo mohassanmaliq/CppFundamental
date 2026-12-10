@@ -76,9 +76,28 @@ int main(){
     const int SIZE = 6;
     const double payRates[SIZE] ={ 18.55, 17.45, 12.85,14.97, 10.35, 18.89 };
     displayPayRates(payRates, SIZE);
+    int x = 5, y = 10;
+    int * const ptr = &x;
+    cout<<*ptr<<endl;
+    *ptr = 99;
+    cout<<*ptr<<endl;
 
-    }
+    //Dynamic Memory Allocation
+    cout<<"Dynamic Memory Alocation"<<endl;
+    int *iptr = new int;
+    *iptr = 25;
+    cout << *iptr;
+    int size =4 ;
+    int *arr = new int[size];
+    for (int u = 0; u < size; u++){
+        arr[u] = u * 2;
+        cout << arr[u] << " ";}
+    delete iptr;
+    delete [] arr;
+        
+    }//main end
 
+    
     void swap(int *x, int *y){
         int temp;
         temp = *x;
