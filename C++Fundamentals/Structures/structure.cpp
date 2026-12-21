@@ -23,12 +23,12 @@ int main(){
     cout << "Student ID: " << s2.id << endl;
     cout << "Student Name: " << s2.name << endl;
     cout << "Student Marks: " << s2.marks << endl;
-    Student s3;
-    cin >> s3.id;            // discards the leftover '\n' from pressing Enter
-    cin >> s3.name;
-    cin >> s3.marks;
-    cout << "Student ID: " << s3.id << endl;
-    cout << "Student Name: " << s3.name << endl;
-    cout << "Student Marks: " << s3.marks << endl;
+    // Student s3;
+    // cin >> s3.id;           
+    // cin >> s3.name;
+    // cin >> s3.marks;
+    // cout << "Student ID: " << s3.id << endl;
+    // cout << "Student Name: " << s3.name << endl;  this thing wont work
+    // cout << "Student Marks: " << s3.marks << endl;
     return 0;
 }
