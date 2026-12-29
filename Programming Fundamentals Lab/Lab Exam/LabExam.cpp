@@ -6,6 +6,7 @@ bool status = true;
 void intboard(char board[val][val]);
 void disboard(char board[val][val]);
 void move(char board[val][val], char player);
+bool checkWin(char board[val][val], char player);
 int main() {
     char board[val][val];
     intboard(board);
@@ -13,13 +14,19 @@ int main() {
     while (status) {
         move(board, player);
         disboard(board);
-        if (player == 'X') {
-            player = 'O';
+        if (checkWin(board, player)) {
+            cout << "Player " << player << " wins!" << endl;
+            status = false;
         }
         else {
-            player = 'X';
+            if (player == 'X') {
+                player = 'O';
+            }
+            else {
+                player = 'X';
+            }
         }
-    } 
+    }
     return 0;
 }
 void intboard(char board[val][val]) {
@@ -61,4 +68,24 @@ void move(char board[val][val], char player) {
             validMove = true;
         }
     } while (!validMove);
+}
+
+bool checkWin(char board[val][val], char player) {
+    for (int r = 0; r < val; r++) {
+        if (board[r][0] == player && board[r][1] == player && board[r][2] == player) {
+            return true;
+        }
+    }
+    for (int c = 0; c < val; c++) {
+        if (board[0][c] == player && board[1][c] == player && board[2][c] == player) {
+            return true;
+        }
+    }
+    if (board[0][0] == player && board[1][1] == player && board[2][2] == player) {
+        return true;
+    }
+    if (board[0][2] == player && board[1][1] == player && board[2][0] == player) {
+        return true;
+    }
+    return false;
 }
