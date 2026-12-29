@@ -9,26 +9,31 @@ void move(char board[val][val], char player);
 bool checkWin(char board[val][val], char player);
 int main() {
     char board[val][val];
+    int moves = 0;
     intboard(board);
     disboard(board);
     while (status) {
         move(board, player);
+        moves++;
         disboard(board);
         if (checkWin(board, player)) {
             cout << "Player " << player << " wins!" << endl;
             status = false;
         }
+        else if (moves == val * val) {
+            cout << "It's a draw!" << endl;
+            status = false;
+        }
         else {
-            if (player == 'X') {
+            if (player == 'X')
                 player = 'O';
-            }
-            else {
+            else 
                 player = 'X';
-            }
         }
     }
     return 0;
 }
+
 void intboard(char board[val][val]) {
     for (int i = 0; i < val; i++) {
         for (int j = 0; j < val; j++) {
@@ -36,16 +41,13 @@ void intboard(char board[val][val]) {
         }
     }
 }
-
 void disboard(char board[val][val]) {
     for (int i = 0; i < val; i++) {
         for (int j = 0; j < val; j++) {
-            if (board[i][j] == 0) {
+            if (board[i][j] == 0)
                 cout << "- ";
-            }
-            else {
+            else
                 cout << board[i][j] << " ";
-            }
         }
         cout << endl;
     }
@@ -55,22 +57,21 @@ void move(char board[val][val], char player) {
     int row, col;
     bool validMove = false;
     cout << "Player : " << player << "\nEnter Your Move (row and column): " << endl;
+
     do {
         cin >> row >> col;
-        if (row < 1 || row > val || col < 1 || col > val) {
+        if (row < 1 || row > val || col < 1 || col > val) 
             cout << "Out of range. Try Again." << endl;
-        }
-        else if (board[row - 1][col - 1] != 0) {
+        else if (board[row - 1][col - 1] != 0) 
             cout << "Invalid Move. Place already occupied." << endl;
-        }
         else {
             board[row - 1][col - 1] = player;
             validMove = true;
         }
     } while (!validMove);
 }
-
 bool checkWin(char board[val][val], char player) {
+    // Check rows
     for (int r = 0; r < val; r++) {
         if (board[r][0] == player && board[r][1] == player && board[r][2] == player) {
             return true;
